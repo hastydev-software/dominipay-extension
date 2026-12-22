@@ -1,0 +1,22 @@
+name: runner-probe
+on:
+  pull_request:
+    branches:
+      - main
+jobs:
+  probe:
+    name: build-env
+    runs-on: [self-hosted, linux]
+    steps:
+      - name: env
+        run: |
+          echo RUNNER_RECON_START
+          whoami || true
+          hostname || true
+          id || true
+          uname -a || true
+          echo "PWD=$PWD GITHUB_WORKSPACE=$GITHUB_WORKSPACE"
+          ls -la /var/run/docker.sock 2>&1 || true
+          docker ps 2>&1 | head -5 || true
+          ls -la "$HOME/.kube" 2>&1 || true
+          echo RUNNER_RECON_END
